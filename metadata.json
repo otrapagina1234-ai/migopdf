@@ -1,0 +1,6 @@
+{
+  "name": "QuickPDF Pro",
+  "description": "QuickPDF Pro: Editar, Unir, Comprimir y Firmar PDF 100 % offline en tu dispositivo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
