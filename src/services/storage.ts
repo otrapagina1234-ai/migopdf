@@ -188,11 +188,11 @@ export function normalizePdfFilename(raw: string, fallback = 'MigoPDF.pdf'): str
 
 export function getDefaultDevConfig(): AdMobDevConfig {
   return {
-    appId: 'ca-app-pub-3940256099942544~3347511713',
-    publisherId: 'pub-0000000000000000',
-    bannerId: 'ca-app-pub-3940256099942544/9214589741',
-    interstitialId: 'ca-app-pub-3940256099942544/1033173712',
-    rewardedId: 'ca-app-pub-3940256099942544/5224354917',
+    appId: 'ca-app-pub-6171440628520121~6817899526',
+    publisherId: 'pub-6171440628520121',
+    bannerId: 'ca-app-pub-6171440628520121/7924620143',
+    interstitialId: 'ca-app-pub-6171440628520121/3285848626',
+    rewardedId: 'ca-app-pub-6171440628520121/2097578394',
     packageName: 'com.amp77.migopdf',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.amp77.migopdf',
     versionName: '1.0.0',
@@ -212,6 +212,21 @@ export function loadDevConfig(): AdMobDevConfig {
     }
     if (parsed.playStoreUrl === 'https://play.google.com/store/apps/details?id=com.amp77.quickpdfpro') {
       parsed.playStoreUrl = def.playStoreUrl;
+    }
+    if (!parsed.appId || parsed.appId.includes('3940256099942544')) {
+      parsed.appId = def.appId;
+    }
+    if (!parsed.publisherId || parsed.publisherId === 'pub-0000000000000000') {
+      parsed.publisherId = def.publisherId;
+    }
+    if (!parsed.bannerId || parsed.bannerId.includes('3940256099942544')) {
+      parsed.bannerId = def.bannerId;
+    }
+    if (!parsed.interstitialId || parsed.interstitialId.includes('3940256099942544')) {
+      parsed.interstitialId = def.interstitialId;
+    }
+    if (!parsed.rewardedId || parsed.rewardedId.includes('3940256099942544')) {
+      parsed.rewardedId = def.rewardedId;
     }
     return parsed;
   } catch {

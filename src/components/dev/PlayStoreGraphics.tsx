@@ -4,6 +4,7 @@ import { Download, Film, Image as ImageIcon } from 'lucide-react';
 type GraphicPreset =
   | 'icon_512'
   | 'banner_1024'
+  | 'tv_1280'
   | 'phone_1080'
   | 'tablet7_1200'
   | 'tablet10_2560'
@@ -14,6 +15,7 @@ type ScreenshotScene = 'tools' | 'compress' | 'sign' | 'split_watermark';
 const PRESET_DIMS: Record<GraphicPreset, [number, number]> = {
   icon_512: [512, 512],
   banner_1024: [1024, 500],
+  tv_1280: [1280, 720],
   phone_1080: [1080, 1920],
   tablet7_1200: [1200, 1920],
   tablet10_2560: [2560, 1600],
@@ -61,6 +63,8 @@ export const PlayStoreGraphics: React.FC = () => {
       drawAppIcon(ctx, w, h);
     } else if (target === 'banner_1024') {
       drawFeatureGraphic(ctx, w, h);
+    } else if (target === 'tv_1280') {
+      drawTvBanner(ctx, w, h);
     } else if (target === 'phone_1080' || target === 'tablet7_1200') {
       drawPortraitScreenshot(ctx, w, h, targetScene, target === 'tablet7_1200');
     } else if (target === 'pc_1920') {
@@ -69,7 +73,10 @@ export const PlayStoreGraphics: React.FC = () => {
       drawTablet10LandscapeScreenshot(ctx, w, h, targetScene);
     }
 
-    const url = canvas.toDataURL('image/png');
+    const url =
+      target === 'tv_1280'
+        ? canvas.toDataURL('image/jpeg', 0.96)
+        : canvas.toDataURL('image/png');
     canvas.width = 0;
     canvas.height = 0;
     return url;
@@ -86,11 +93,12 @@ export const PlayStoreGraphics: React.FC = () => {
     if (!previewUrl) return;
     const a = document.createElement('a');
     a.href = previewUrl;
+    const ext = preset === 'tv_1280' ? 'jpg' : 'png';
     const suffix =
-      preset === 'icon_512' || preset === 'banner_1024'
+      preset === 'icon_512' || preset === 'banner_1024' || preset === 'tv_1280'
         ? preset
         : `${preset}_${scene}`;
-    a.download = `migopdf_${suffix}.png`;
+    a.download = `migopdf_${suffix}.${ext}`;
     a.click();
   };
 
@@ -327,6 +335,7 @@ export const PlayStoreGraphics: React.FC = () => {
             [
               ['icon_512', 'Icono 512×512'],
               ['banner_1024', 'Banner 1024×500'],
+              ['tv_1280', 'Banner TV 1280×720'],
               ['phone_1080', 'Móvil 1080×1920'],
               ['tablet7_1200', 'Tablet 7" 1200×1920'],
               ['tablet10_2560', 'Tablet 10" 2560×1600'],
@@ -381,7 +390,7 @@ export const PlayStoreGraphics: React.FC = () => {
                 className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-red-600 px-4 text-xs font-bold text-white"
               >
                 <Download className="h-4 w-4" />
-                Descargar PNG ({PRESET_DIMS[preset][0]}×{PRESET_DIMS[preset][1]})
+                Descargar {preset === 'tv_1280' ? 'JPG' : 'PNG'} ({PRESET_DIMS[preset][0]}×{PRESET_DIMS[preset][1]})
               </button>
               {isScreenshotPreset && (
                 <button
@@ -609,6 +618,54 @@ function drawFeatureGraphic(ctx: CanvasRenderingContext2D, w: number, h: number)
     ctx.font = '600 21px sans-serif';
     ctx.fillText(tg, x + 22, 402);
   });
+}
+
+function drawTvBanner(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  ctx.fillStyle = '#0F172A';
+  ctx.fillRect(0, 0, w, h);
+
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, '#0F172A');
+  grad.addColorStop(0.55, '#1E1B4B');
+  grad.addColorStop(1, '#3B0D26');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(1040, 200, 20, 1040, 200, 420);
+  glow.addColorStop(0, 'rgba(225, 29, 72, 0.34)');
+  glow.addColorStop(1, 'rgba(225, 29, 72, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  drawMigoPdfEmblem(ctx, 112, 190, 340);
+
+  ctx.fillStyle = '#FDA4AF';
+  ctx.font = '700 26px sans-serif';
+  ctx.fillText('ANDROID TV · 100% OFFLINE PDF STUDIO', 504, 240);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 96px sans-serif';
+  ctx.fillText('MigoPDF', 500, 346);
+
+  ctx.fillStyle = '#CBD5E1';
+  ctx.font = '500 32px sans-serif';
+  ctx.fillText('Merge · Compress · Sign · Scan · Split', 504, 418);
+
+  const tags = ['100% Private', 'Touch Sign', 'Compress -82%', '16 Languages'];
+  tags.forEach((tg, i) => {
+    const x = 504 + i * 172;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+    roundRect(ctx, x, 468, 160, 52, 14);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = '600 19px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(tg, x + 80, 501);
+  });
+  ctx.textAlign = 'left';
 }
 
 function drawPortraitScreenshot(

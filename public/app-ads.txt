@@ -1,3 +1,2 @@
 # app-ads.txt for MigoPDF
-# Replace pub-0000000000000000 with your real Google AdMob Publisher ID
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-6171440628520121, DIRECT, f08c47fec0942fa0
