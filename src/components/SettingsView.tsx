@@ -156,15 +156,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* Clean segmented tabs */}
-      <div className="grid grid-cols-4 gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-slate-800/80">
+      <div className="grid grid-cols-4 gap-1 rounded-2xl border border-slate-300/70 bg-slate-200/85 p-1 dark:border-slate-700/80 dark:bg-slate-800/80">
         {tabs.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setTab(item.id)}
-            className={`min-h-[40px] rounded-xl px-2 text-xs font-semibold transition truncate ${
+            className={`min-h-[38px] rounded-xl px-2 text-xs font-semibold transition truncate ${
               tab === item.id
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
+                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-600 dark:text-white'
                 : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
             }`}
           >
@@ -176,7 +176,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {tab === 'general' && (
         <div className="space-y-3">
           {/* Language & Theme */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+          <div className="rounded-2xl border border-slate-300/80 bg-white p-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/90 dark:shadow-lg dark:shadow-black/20 space-y-4">
             <div>
               <label className="mb-1.5 flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
                 <Globe className="h-4 w-4 text-red-600" />
@@ -187,7 +187,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 onChange={(e) =>
                   onUpdateSettings({ language: e.target.value as LangCode })
                 }
-                className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="min-h-[42px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm font-medium text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
               >
                 {SUPPORTED_LANGUAGES.map((lang) => (
                   <option key={lang.code} value={lang.code}>
@@ -259,7 +259,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           {/* Saved Signatures */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 space-y-3">
+          <div className="rounded-2xl border border-slate-300/80 bg-white p-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/90 dark:shadow-lg dark:shadow-black/20 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                 {t.savedSignatureLabel}
@@ -339,20 +339,39 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             )}
           </div>
 
-          {/* Customizable Push Notifications & Reminders */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 space-y-3">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <div className="flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-slate-50">
-                  <Bell className="h-4 w-4 text-red-600" />
-                  {t.notifTitle}
+          {/* Compact Push Notifications & Reminders */}
+          <div className="rounded-2xl border border-slate-300/80 bg-white p-3.5 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/90 dark:shadow-lg dark:shadow-black/20">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <div
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition ${
+                    settings.notifications.enabled
+                      ? 'bg-red-600 text-white'
+                      : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
+                  }`}
+                >
+                  <Bell className="h-4 w-4" />
                 </div>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  {t.notifDesc}
-                </p>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold leading-tight text-slate-900 dark:text-slate-50 truncate">
+                    {t.notifTitle}
+                  </div>
+                  <p className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400 line-clamp-1">
+                    {settings.notifications.enabled
+                      ? `${
+                          settings.notifications.schedule === 'daily'
+                            ? t.notifDaily
+                            : t.notifWeekly
+                        } · ${t.notifEnabled}`
+                      : t.notifDesc}
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
+                role="switch"
+                aria-checked={settings.notifications.enabled}
+                aria-label={t.notifTitle}
                 onClick={() => {
                   if (settings.notifications.enabled) {
                     onUpdateSettings({
@@ -362,24 +381,29 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     handleEnableNotifications();
                   }
                 }}
-                className={`min-h-[38px] rounded-xl px-3 text-xs font-semibold whitespace-nowrap ${
+                className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-red-500/40 ${
                   settings.notifications.enabled
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+                    ? 'bg-emerald-600'
+                    : 'bg-slate-300 dark:bg-slate-600'
                 }`}
               >
-                {settings.notifications.enabled ? t.notifEnabled : t.notifEnable}
+                <span
+                  className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+                    settings.notifications.enabled
+                      ? 'translate-x-6'
+                      : 'translate-x-1'
+                  }`}
+                />
               </button>
             </div>
 
-            <div className="space-y-2.5">
-              <div>
-                <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-300">
-                  {t.notifReminderText}
-                </label>
+            {settings.notifications.enabled && (
+              <div className="mt-3 space-y-2.5 border-t border-slate-200/80 pt-3 dark:border-slate-700/80">
                 <input
                   type="text"
                   value={settings.notifications.reminderText}
+                  aria-label={t.notifReminderText}
+                  placeholder={t.notifReminderText}
                   onChange={(e) =>
                     onUpdateSettings({
                       notifications: {
@@ -388,69 +412,66 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       },
                     })
                   }
-                  className="min-h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="min-h-[38px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-red-500 focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
                 />
-              </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xs text-slate-600 dark:text-slate-300">
-                    {t.notifSchedule}:
-                  </span>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex rounded-xl border border-slate-300/80 bg-slate-100 p-0.5 dark:border-slate-600 dark:bg-slate-900">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onUpdateSettings({
+                          notifications: {
+                            ...settings.notifications,
+                            schedule: 'daily',
+                          },
+                        })
+                      }
+                      className={`min-h-[30px] rounded-lg px-3 text-xs font-semibold transition ${
+                        settings.notifications.schedule === 'daily'
+                          ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-700 dark:text-white'
+                          : 'text-slate-600 dark:text-slate-400'
+                      }`}
+                    >
+                      {t.notifDaily}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onUpdateSettings({
+                          notifications: {
+                            ...settings.notifications,
+                            schedule: 'weekly',
+                          },
+                        })
+                      }
+                      className={`min-h-[30px] rounded-lg px-3 text-xs font-semibold transition ${
+                        settings.notifications.schedule === 'weekly'
+                          ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-700 dark:text-white'
+                          : 'text-slate-600 dark:text-slate-400'
+                      }`}
+                    >
+                      {t.notifWeekly}
+                    </button>
+                  </div>
+
                   <button
                     type="button"
-                    onClick={() =>
-                      onUpdateSettings({
-                        notifications: {
-                          ...settings.notifications,
-                          schedule: 'daily',
-                        },
-                      })
-                    }
-                    className={`min-h-[34px] rounded-lg border px-2.5 text-xs font-semibold ${
-                      settings.notifications.schedule === 'daily'
-                        ? 'border-red-600 bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300'
-                        : 'border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300'
-                    }`}
+                    onClick={handleTestNotification}
+                    className="min-h-[32px] rounded-xl border border-slate-300 bg-slate-50 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 active:scale-[0.98] dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-700"
                   >
-                    {t.notifDaily}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onUpdateSettings({
-                        notifications: {
-                          ...settings.notifications,
-                          schedule: 'weekly',
-                        },
-                      })
-                    }
-                    className={`min-h-[34px] rounded-lg border px-2.5 text-xs font-semibold ${
-                      settings.notifications.schedule === 'weekly'
-                        ? 'border-red-600 bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300'
-                        : 'border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300'
-                    }`}
-                  >
-                    {t.notifWeekly}
+                    {t.notifTestBtn}
                   </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleTestNotification}
-                  className="min-h-[36px] rounded-xl border border-slate-300 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 active:scale-[0.98] dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-                >
-                  {t.notifTestBtn}
-                </button>
+                {notifStatus && (
+                  <div className="flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-1.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                    <span>{notifStatus}</span>
+                  </div>
+                )}
               </div>
-
-              {notifStatus && (
-                <div className="flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                  <span>{notifStatus}</span>
-                </div>
-              )}
-            </div>
+            )}
           </div>
 
           {/* PWA Install & Reset */}
@@ -481,7 +502,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 onResetSettings();
                 flash(t.resetDone);
               }}
-              className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+              className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300/80 bg-white px-4 text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-slate-200"
             >
               <RotateCcw className="h-4 w-4" />
               {t.resetSettings}
@@ -493,7 +514,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {tab === 'pro' && (
         <div className="space-y-3">
           {/* Pro Upgrade Card */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 space-y-3">
+          <div className="rounded-2xl border border-slate-300/80 bg-white p-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/90 dark:shadow-lg dark:shadow-black/20 space-y-3">
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white">
                 <Crown className="h-5 w-5" />
@@ -541,7 +562,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           {/* Rewarded Video Ad Points */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 space-y-3">
+          <div className="rounded-2xl border border-slate-300/80 bg-white p-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/90 dark:shadow-lg dark:shadow-black/20 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Gift className="h-5 w-5 text-amber-600" />
@@ -606,7 +627,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {tab === 'apps' && (
         <div className="space-y-3">
           {/* Other Apps & Videos */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 space-y-2.5">
+          <div className="rounded-2xl border border-slate-300/80 bg-white p-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/90 dark:shadow-lg dark:shadow-black/20 space-y-2.5">
             <div className="flex items-center gap-2 font-display text-sm font-bold text-slate-900 dark:text-white">
               <HelpCircle className="h-4 w-4 text-red-600" />
               {t.otherAppsTitle}
@@ -625,7 +646,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           {/* Rate on Play Store */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 space-y-2.5">
+          <div className="rounded-2xl border border-slate-300/80 bg-white p-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/90 dark:shadow-lg dark:shadow-black/20 space-y-2.5">
             <div className="flex items-center gap-2 font-display text-sm font-bold text-slate-900 dark:text-white">
               <Star className="h-4 w-4 text-amber-500" />
               {t.rateTitle}
@@ -644,7 +665,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           {/* Contact & Support */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 space-y-2.5">
+          <div className="rounded-2xl border border-slate-300/80 bg-white p-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/90 dark:shadow-lg dark:shadow-black/20 space-y-2.5">
             <div className="flex items-center gap-2 font-display text-sm font-bold text-slate-900 dark:text-white">
               <Mail className="h-4 w-4 text-red-600" />
               {t.contactTitle}
@@ -678,7 +699,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
       {tab === 'legal' && (
         <div className="space-y-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 space-y-3">
+          <div className="rounded-2xl border border-slate-300/80 bg-white p-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/90 dark:shadow-lg dark:shadow-black/20 space-y-3">
             <button
               type="button"
               onClick={onOpenPrivacy}

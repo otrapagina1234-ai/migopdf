@@ -686,9 +686,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen bg-[#E9EEF5] text-slate-900 dark:bg-[#070B14] dark:text-slate-100">
       {/* Fixed Top Bar + Full-Width Adaptive Banner (page scrolls underneath) */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 pt-safe">
+      <header className="sticky top-0 z-30 border-b border-slate-300/80 bg-white/95 shadow-xs backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/95 pt-safe">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6">
           {/* Zone 1: Brand icon + wordmark */}
           <button
@@ -798,7 +798,7 @@ export default function App() {
         ) : navTab === 'tools' ? (
           <div className="space-y-6">
             {/* Hero */}
-            <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 dark:border-slate-800 dark:bg-slate-900">
+            <section className="rounded-3xl border border-slate-300/80 bg-white p-5 sm:p-7 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/90 dark:shadow-lg dark:shadow-black/25">
               <p className="text-xs font-medium text-red-600 dark:text-red-400">
                 {t.offlineBadge}
               </p>
@@ -823,7 +823,7 @@ export default function App() {
                       key={tool.id}
                       type="button"
                       onClick={() => openTool(tool.id)}
-                      className="flex min-h-[84px] items-start gap-3.5 rounded-2xl border border-slate-200 bg-white p-4 text-left transition hover:border-red-300 hover:shadow-sm active:scale-[0.99] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-red-800"
+                      className="flex min-h-[84px] items-start gap-3.5 rounded-2xl border border-slate-300/80 bg-white p-4 text-left shadow-sm transition hover:border-red-400 hover:shadow-md active:scale-[0.99] dark:border-slate-700/80 dark:bg-slate-800/90 dark:shadow-black/20 dark:hover:border-red-500/70"
                     >
                       <div
                         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tool.accent}`}
@@ -866,11 +866,11 @@ export default function App() {
             </div>
 
             {recentFiles.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+              <div className="rounded-2xl border border-slate-300/80 bg-white p-8 text-center text-sm text-slate-500 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-slate-300">
                 {t.recentEmpty}
               </div>
             ) : (
-              <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+              <div className="divide-y divide-slate-200/80 rounded-2xl border border-slate-300/80 bg-white shadow-sm dark:divide-slate-700/80 dark:border-slate-700/80 dark:bg-slate-800/90">
                 {recentFiles.map((item) => (
                   <div
                     key={item.id}
@@ -1014,7 +1014,7 @@ export default function App() {
       </main>
 
       {/* Mobile Bottom Tab Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 pb-safe">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-slate-300/80 bg-white/95 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/95 pb-safe">
         <div className="grid h-14 grid-cols-3 items-center">
           <button
             type="button"
@@ -1129,9 +1129,9 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed left-1/2 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-[60] flex w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xl dark:border-slate-700 dark:bg-slate-900 md:left-auto md:right-4 md:bottom-4 md:translate-x-0"
+          className="fixed left-1/2 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-[60] flex w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 items-start gap-3 rounded-2xl border border-slate-300 bg-white p-3.5 shadow-2xl shadow-slate-900/20 dark:border-slate-600 dark:bg-slate-800 dark:shadow-black/50 md:left-auto md:right-4 md:bottom-4 md:translate-x-0"
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white">
             <Bell className="h-4 w-4" />
           </div>
           <div className="min-w-0 flex-1">
@@ -1145,7 +1145,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setInAppNotif(null)}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700"
             aria-label={t.adClose}
           >
             <X className="h-4 w-4" />
