@@ -426,8 +426,11 @@ export const SignTool: React.FC<SignToolProps> = ({
       sigName.trim() || `${t.signDefaultPrefix} ${savedSignatureItems.length + 1}`;
     onAddSignature(resolvedName, url);
     setSigName('');
+    const ctx = canvas.getContext('2d');
+    ctx?.clearRect(0, 0, canvas.width, canvas.height);
+    setHasDrawn(false);
     try {
-      sessionStorage.setItem(DRAFT_SIG_KEY, url);
+      sessionStorage.removeItem(DRAFT_SIG_KEY);
     } catch {
       // ignore
     }
