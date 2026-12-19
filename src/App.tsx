@@ -1128,23 +1128,24 @@ export default function App() {
       {inAppNotif && (
         <div
           role="status"
-          className="fixed right-3 top-3 z-50 flex w-[calc(100%-1.5rem)] max-w-sm items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+          aria-live="polite"
+          className="fixed left-1/2 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-[60] flex w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xl dark:border-slate-700 dark:bg-slate-900 md:left-auto md:right-4 md:bottom-4 md:translate-x-0"
         >
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white">
             <Bell className="h-4 w-4" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="font-display text-xs font-bold text-slate-900 dark:text-white">
+            <div className="font-display text-sm font-bold text-slate-900 dark:text-white break-words">
               {inAppNotif.title}
             </div>
-            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+            <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300 break-words">
               {inAppNotif.body}
             </p>
           </div>
           <button
             type="button"
             onClick={() => setInAppNotif(null)}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
             aria-label={t.adClose}
           >
             <X className="h-4 w-4" />
